@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0d0a07; color: #d8c9a3;
+    font-family: "DejaVu Sans Mono", "Courier New", monospace;
+  }
+  header { padding: 10px 16px 4px; }
+  h1 { margin: 0; font-size: 20px; letter-spacing: 2px; color: #ffd94d; }
+  header p { margin: 2px 0 0; font-size: 12px; color: #9a8a68; }
+  #layout { display: flex; gap: 12px; padding: 8px 16px 12px; align-items: flex-start; }
+  #map-wrap { flex: 1 1 auto; }
+  canvas {
+    display: block; width: 100%; height: auto; background: #14100c;
+    border: 1px solid #4a3d28; image-rendering: pixelated;
+  }
+  #side {
+    flex: 0 0 300px; border: 1px solid #4a3d28; background: #171208;
+    padding: 10px 12px; font-size: 13px; line-height: 1.5;
+  }
+  #side h2 { margin: 0 0 6px; font-size: 13px; color: #ffd94d; letter-spacing: 1px; }
+  #side .row { margin: 3px 0; }
+  #side .label { color: #9a8a68; }
+  #hud-clue { color: #a8d8a0; font-style: italic; }
+  #hud-log {
+    margin-top: 8px; border-top: 1px solid #4a3d28; padding-top: 6px;
+    min-height: 132px; color: #c9b896; font-size: 12px;
+  }
+  #hud-log div { margin: 2px 0; }
+  #banner {
+    display: none; margin: 0 16px 8px; padding: 8px 12px; text-align: center;
+    font-size: 15px; background: #241d16; border: 1px solid #6b5d4f; color: #ffd94d;
+  }
+  #banner.win { background: #1d2b16; border-color: #7ac74f; color: #b8e89a; }
+  #banner.dead { background: #2b1616; border-color: #d77a7a; color: #f0a8a8; }
+  #encounter {
+    display: none; margin: 0 16px 8px; padding: 6px 12px; text-align: center;
+    font-size: 13px; background: #2b1d16; border: 1px solid #d77a7a; color: #f0c8a8;
+  }
+  footer { padding: 0 16px 12px; font-size: 11px; color: #8a7a5c; }
+  footer b { color: #c9b896; }
+  #test-result { display: none; }
+  kbd {
+    background: #2a2118; border: 1px solid #6b5d4f; border-radius: 3px;
+    padding: 0 4px; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>⛰ WHEN THE MOUNTAIN CALLS</h1>
+  <p>An ASCII roguelike &mdash; one climber, nine regions, one quest per seed. Move: <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> / WASD / hjkl &middot; wait: <kbd>.</kbd> &middot; herb: <kbd>U</kbd> &middot; restart: <kbd>R</kbd></p>
+</header>
+<div id="banner"></div>
+<div id="encounter"></div>
+<div id="layout">
+  <div id="map-wrap"><canvas id="map" width="1248" height="608"></canvas></div>
+  <aside id="side">
+    <h2>EXPEDITION</h2>
+    <div class="row"><span class="label">Seed:</span> <span id="hud-seed">—</span></div>
+    <div class="row"><span class="label">Region:</span> <span id="hud-region">—</span></div>
+    <div class="row"><span class="label">Quest:</span> <span id="hud-quest">—</span></div>
+    <div class="row" id="hud-quest-brief">—</div>
+    <div class="row"><span class="label">Goal:</span> <span id="hud-goal">—</span></div>
+    <div class="row"><span class="label">Clue:</span> <span id="hud-clue">—</span></div>
+    <div class="row"><span class="label">Gear:</span> <span id="hud-gear">—</span></div>
+    <div class="row"><span class="label">HP:</span> <span id="hud-hp">—</span> &nbsp; <span class="label">XP:</span> <span id="hud-xp">—</span> &nbsp; <span class="label">Turns:</span> <span id="hud-turns">—</span></div>
+    <div id="hud-log"></div>
+  </aside>
+</div>
+<footer>
+  <b>Legend:</b> @ you &nbsp; # mountain &nbsp; . trail &nbsp; , pass &nbsp; ~ stream &nbsp; = chasm (needs rope) &nbsp; % rockslide rubble &nbsp; &lt; trailhead &nbsp; &gt; summit &nbsp; ! signpost &nbsp; * relic &nbsp; + shrine &nbsp; w/g/c/n/d beasts &nbsp; B the Pale Beast<br>
+  Original game, pure ASCII — no borrowed art, no external assets. Built for the make.fun bounty
+  &ldquo;When the Mountain Calls: The ASCII Roguelike&rdquo;. Tip: read the signpost, pack the right gear, and mind the way back — the mountain changes it.
+</footer>
+<div id="test-result"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
